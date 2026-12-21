@@ -1,24 +1,25 @@
 # OpenCode Legacy CPU
 
 OpenCode for older Intel Macs, including Core 2 Duo systems without AVX.
-This independently maintained fork starts from upstream **OpenCode 2.4.5**.
+This independently maintained fork starts from upstream **OpenCode 2.6.6**.
 
 - **Current build:** macOS 12 Monterey, Intel x86_64, Penryn-compatible runtime.
-- **Checked on:** Core 2 Duo T9900 and Xeon X5690, macOS 12. This 2.4.5
-  build starts on both. A real prompt and the terminal UI were checked on the
-  X5690. Other Core 2 Duo models have not all been tested.
+- **Checked on:** Xeon X5690, macOS 12. This 2.6.6 build starts, renders
+  the terminal UI, and answers the authenticated API. The previous 2.4.5 build
+  was also checked on Core 2 Duo T9900; the T9900 check for 2.6.6 has not been
+  repeated yet. Other Core 2 Duo models have not all been tested.
 - **Download:** [releases](https://github.com/amstel8/opencode-legacy-cpu/releases/latest).
 - **Build details and compatibility patches:** [NON_AVX.md](NON_AVX.md).
 
 ## Install the release
 
-Download `opencode-2.4.5-darwin-x64-penryn.tar.gz` and `SHA256SUMS` from the release.
+Download `opencode-2.6.6-darwin-x64-penryn.tar.gz` and `SHA256SUMS` from the release.
 From the download directory:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-tar -xzf opencode-2.4.5-darwin-x64-penryn.tar.gz
-cd opencode-2.4.5-darwin-x64-penryn
+tar -xzf opencode-2.6.6-darwin-x64-penryn.tar.gz
+cd opencode-2.6.6-darwin-x64-penryn
 shasum -a 256 -c SHA256SUMS
 mkdir -p "$HOME/.local/bin"
 if [ -f "$HOME/.local/bin/opencode" ]; then
@@ -127,6 +128,8 @@ OpenCode is also available as a desktop application. Download it from [opencode.
 # macOS (Homebrew)
 brew install --cask opencode-desktop
 ```
+
+To build OpenCode (Rune) from source or try `dev` desktop builds, see [`packages/desktop`](./packages/desktop).
 
 #### Installation Directory
 

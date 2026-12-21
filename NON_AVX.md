@@ -1,6 +1,6 @@
-# OpenCode 2.4.5 for older Intel Macs
+# OpenCode 2.6.6 for older Intel Macs
 
-This fork starts at upstream tag `v2.4.5` (`891bb1ba27`). It keeps the upstream
+This fork starts at upstream tag `v2.6.6` (`bd15a6c20e`). It keeps the upstream
 application and adds a build recipe for Intel Macs without AVX, including the
 Xeon X5690 and Core 2 Duo T9900 running macOS 12.
 
@@ -33,7 +33,7 @@ BUN_JSC_useJIT=0 "$BUN_BIN" install --frozen-lockfile --ignore-scripts
 sh script/build-non-avx.sh
 ```
 
-OpenCode 2.4.5 also embeds FFF 0.10.5. Its npm macOS binary requires macOS 13.
+OpenCode 2.6.6 also embeds FFF 0.10.5. Its npm macOS binary requires macOS 13.
 Before compiling, build `fff-c` from `dmtrKovalenko/fff` commit
 `459ebcdbdba094843fe5339a1a7f7dae4ced2d82` using Rust and Zig 0.16.0:
 
@@ -97,15 +97,18 @@ executable. Do not run v1 against a data directory migrated by v2.
 ## Compatibility changes
 
 - Bundle the actual Node `ws` package by absolute path so Bun does not replace
-  it with its older built-in shim. This preserves WebSocket server exports in 2.4.5.
-- Select only the baseline target when `--single --baseline` is requested.
+  it with its older built-in shim. This preserves WebSocket server exports in 2.6.6.
 - Allow Bun resolution errors that are not `Error` instances to reach the
-  directory-plugin `index` fallback.
+  directory-plugin `index` and GUI entrypoint fallbacks.
 - Serve authenticated `GET /api/status` as an alias of `/api/info` for older
   clients, preserving authentication.
-The former 30-second location-plugin activation workaround is no longer applied:
-upstream 2.4.5 removed that endpoint gate and `Plugin.awaitActivation`.
-Do not reintroduce a wait around the new catalog architecture.
+- Run lint and `typecheck:tsc` from the pre-push hook because the Penryn Bun
+  predates `bun check --no-script`.
+Upstream 2.6.6 selects only the baseline target when `--single --baseline` is
+requested, so no local build-script patch is needed for that. The former
+30-second location-plugin activation workaround is still not applied: upstream
+removed that endpoint gate and `Plugin.awaitActivation` in 2.4.5. Do not
+reintroduce a wait around the new catalog architecture.
 
 
 ## T3 Code
@@ -134,19 +137,21 @@ borrower leaves, the server owner applies a further 30-second idle deadline.
 Native background tasks can extend retention. A living `opencode serve` process
 therefore does not by itself mean the model is still generating.
 
-For the 2.3.0 release, X5690 completed a real request with the local model in
-an isolated data directory, the API reported no active sessions, the TUI
-rendered, and the authenticated routes answered. Repeat the same request, TUI
-start and route checks on the T9900 for every install; a matching version and
-signature do not establish that the installed binary is the Penryn-compatible
-one. None of this establishes that all long or tool-heavy sessions are free of
-the reported intermittent high CPU usage. Capture active-session state and a
-process sample while that condition is present before attributing it to the
-runtime or T3.
+For the 2.6.6 release, X5690 on macOS 12.7.6 passed `--version` and `--help`,
+TUI start and exit, authenticated `/api/info`, `/api/status`, `/api/pair` and
+`/api/model` responses, process shutdown, lint, all 33 typecheck tasks, the
+plugin host tests (18) and the server process tests (5). The 2.4.5 release
+completed a real model request with the local model in an isolated data
+directory; that request was not repeated for 2.6.6. The Core 2 Duo T9900
+hardware check has not been repeated for 2.6.6; repeat it before treating this
+version as T9900-verified. A matching version and signature do not establish
+that an installed binary is the Penryn-compatible one. None of this establishes
+that all long or tool-heavy sessions are free of the reported intermittent high
+CPU usage. Capture active-session state and a process sample while that
+condition is present before attributing it to the runtime or T3.
 
-Upstream 2.3.0 makes subagents run in the background by default, adds
-experimental MCP events and background shell timeouts, and improves local-model
-discovery over slow or tunnelled endpoints. The legacy patches do not replace
+Upstream 2.6.6 keeps the 2.3.0 background-subagent default, experimental MCP
+events and background shell timeouts. The legacy patches do not replace
 the session coordinator or change T3's retention policy.
 
 ## Updating this fork
