@@ -142,9 +142,9 @@ TUI start and exit, authenticated `/api/info`, `/api/status` and
 `/api/model` responses, process shutdown, lint, all 33 typecheck tasks, the
 plugin host tests (18) and the server process tests (5). It also
 completed a real model request that called the glob tool, in an isolated data
-directory. The Core 2 Duo T9900
-hardware check has not been repeated for 2.6.7; repeat it before treating this
-version as T9900-verified. A matching version and signature do not establish
+directory. The same executable on a Core 2 Duo T9900 (macOS 12.7.6) passed
+`--version` and `--help`, TUI start and exit, model listing, background service
+start, and a real model request that called the glob and grep tools. A matching version and signature do not establish
 that an installed binary is the Penryn-compatible one. None of this establishes
 that all long or tool-heavy sessions are free of the reported intermittent high
 CPU usage. Capture active-session state and a process sample while that

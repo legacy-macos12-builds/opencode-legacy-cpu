@@ -4,10 +4,9 @@ OpenCode for older Intel Macs, including Core 2 Duo systems without AVX.
 This independently maintained fork starts from upstream **OpenCode 2.6.7**.
 
 - **Current build:** macOS 12 Monterey, Intel x86_64, Penryn-compatible runtime.
-- **Checked on:** Xeon X5690, macOS 12. This 2.6.7 build starts, renders
-  the terminal UI, and answers the authenticated API. The previous 2.4.5 build
-  was also checked on Core 2 Duo T9900; the T9900 check for 2.6.7 has not been
-  repeated yet. Other Core 2 Duo models have not all been tested.
+- **Checked on:** Xeon X5690 and Core 2 Duo T9900, macOS 12. This 2.6.7 build
+  starts, renders the terminal UI, and completes a model request with file
+  search on both. Other Core 2 Duo models have not all been tested.
 - **Download:** [releases](https://github.com/amstel8/opencode-legacy-cpu/releases/latest).
 - **Build details and compatibility patches:** [NON_AVX.md](NON_AVX.md).
 
